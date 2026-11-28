@@ -101,7 +101,17 @@
         });
       }
     };
-    tryPlay();
+
+    // Skip the 400KB background video on metered or very slow connections —
+    // the poster image stays visible and the page paints just as fast.
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")));
+    if (saveData) {
+      heroVideo.preload = "none";
+      heroVideo.removeAttribute("autoplay");
+    } else {
+      tryPlay();
+    }
   }
 
    
