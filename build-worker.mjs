@@ -23,7 +23,7 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 const assetsDir = path.join(dir, "assets");
 
 // text files are inlined as-is; binary files are base64-encoded
-const TEXT_FILES = ["index.html", "styles.css", "script.js"];
+const TEXT_FILES = ["index.html", "styles.css", "script.js", "sitemap.xml", "robots.txt"];
 const BINARY_FILES = [
   "avocado-timelapse.mp4",
   "poster.jpg",
